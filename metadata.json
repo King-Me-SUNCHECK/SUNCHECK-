@@ -1,0 +1,6 @@
+{
+  "name": "SUNCHECK",
+  "description": "A unified social media platform blending long-form videos, vertical clips, real-time posts, and nested community threads for mobile and desktop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

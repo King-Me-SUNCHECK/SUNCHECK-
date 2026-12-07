@@ -1,0 +1,548 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record containing PII isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile with display name, handle, bio, and follower metrics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "pattern": "^@[a-zA-Z0-9_]{2,30}$",
+          "minLength": 3,
+          "maxLength": 31
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 80000
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "bannerUrl": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "bannerStyle": {
+          "type": "string",
+          "enum": ["mesh", "aurora", "grid", "topo", "minimal", "image"]
+        },
+        "bannerColorA": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "bannerColorB": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "maxLength": 7
+        },
+        "bannerPattern": {
+          "type": "string",
+          "enum": ["none", "dots", "waves", "prism", "horizon"]
+        },
+        "bannerTagline": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bannerBadge": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "followersCount": {
+          "type": "number"
+        },
+        "followingCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "bio",
+        "avatarUrl",
+        "accentColor",
+        "isPublic",
+        "followersCount",
+        "followingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "A user-published video, vertical clip, micro-post, poll, or community discussion thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "format": {
+          "type": "string",
+          "enum": ["video", "clip", "post", "thread"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "community": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video"]
+        },
+        "audioTrack": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pollQuestion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pollOptions": {
+          "type": "array"
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "upvotesCount": {
+          "type": "number"
+        },
+        "repostsCount": {
+          "type": "number"
+        },
+        "commentsCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "format",
+        "visibility",
+        "authorId",
+        "title",
+        "body",
+        "community",
+        "mediaUrl",
+        "mediaType",
+        "audioTrack",
+        "likesCount",
+        "upvotesCount",
+        "repostsCount",
+        "commentsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "A nested discussion comment attached to a post or thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "parentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "upvotesCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "parentId",
+        "authorId",
+        "body",
+        "upvotesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserInteraction": {
+      "title": "UserInteraction",
+      "description": "Tracks a user's like, vote, repost, bookmark, and poll selection for a specific post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "vote": {
+          "type": "number"
+        },
+        "reposted": {
+          "type": "boolean"
+        },
+        "bookmarked": {
+          "type": "boolean"
+        },
+        "pollOptionId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "postId",
+        "liked",
+        "vote",
+        "reposted",
+        "bookmarked",
+        "pollOptionId",
+        "updatedAt"
+      ]
+    },
+    "UserFollow": {
+      "title": "UserFollow",
+      "description": "Follow relationship between the user and a target creator.",
+      "type": "object",
+      "properties": {
+        "followerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetUserId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["followerId", "targetUserId", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Founder-managed site branding, theme accent, navigation visibility, announcements, featured post, welcome copy, and community list.",
+      "type": "object",
+      "properties": {
+        "isPublic": { "type": "boolean" },
+        "siteName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementTitle": { "type": "string", "maxLength": 140 },
+        "announcementBody": { "type": "string", "maxLength": 500 },
+        "welcomeBlurb": { "type": "string", "maxLength": 280 },
+        "pinnedPostId": { "type": "string", "maxLength": 128 },
+        "communities": { "type": "array" },
+        "showClipsTab": { "type": "boolean" },
+        "showVideosTab": { "type": "boolean" },
+        "showThreadsTab": { "type": "boolean" },
+        "googleSiteVerification": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_\\-]*$",
+          "maxLength": 128
+        },
+        "bingSiteVerification": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_\\-]*$",
+          "maxLength": 128
+        },
+        "founderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "isPublic",
+        "siteName",
+        "accentColor",
+        "announcementEnabled",
+        "announcementTitle",
+        "announcementBody",
+        "welcomeBlurb",
+        "pinnedPostId",
+        "communities",
+        "showClipsTab",
+        "showVideosTab",
+        "showThreadsTab",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "SiteFeature": {
+      "title": "SiteFeature",
+      "description": "Founder-created live feature module, custom page, widget, or interactive app persisted directly on the website.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "kind": {
+          "type": "string",
+          "enum": ["interactive_app", "leaderboard", "countdown", "embed_links", "feedback_box", "faq_guide"]
+        },
+        "placement": {
+          "type": "string",
+          "enum": ["home_top", "sidebar", "nav_page", "floating_widget"]
+        },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "htmlCode": { "type": "string", "maxLength": 50000 },
+        "targetIso": { "type": "string", "maxLength": 64 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "ctaUrl": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "createdBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "kind",
+        "placement",
+        "icon",
+        "enabled",
+        "sortOrder",
+        "htmlCode",
+        "targetIso",
+        "ctaLabel",
+        "ctaUrl",
+        "items",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeatureSubmission": {
+      "title": "FeatureSubmission",
+      "description": "User-submitted idea, request, or entry inside a Founder-created feedback_box feature.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "featureId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "upvotesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "featureId",
+        "authorId",
+        "title",
+        "body",
+        "upvotesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Publicly readable, founder-only writable site configuration."
+    },
+    "/site_features/{featureId}": {
+      "schema": { "$ref": "#/entities/SiteFeature" },
+      "description": "Dynamic live features, custom pages, widgets, and interactive apps managed by the founder."
+    },
+    "/site_features/{featureId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/FeatureSubmission" },
+      "description": "User submissions attached to an enabled feedback_box feature."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII records per authenticated user (email, role)."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/profiles/{userId}/interactions/{postId}": {
+      "schema": { "$ref": "#/entities/UserInteraction" },
+      "description": "User-scoped likes, votes, reposts, bookmarks, and poll choices."
+    },
+    "/profiles/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/UserFollow" },
+      "description": "Creators followed by the user."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "All published posts, threads, videos, and clips."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Nested discussion comments on a post."
+    }
+  }
+}
